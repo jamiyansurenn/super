@@ -79,7 +79,7 @@ export function App() {
             <div className="photo-ring" />
             <img
               className="product"
-              src="/super-kontik.png"
+              src={`${import.meta.env.BASE_URL}super-kontik.png`}
               alt="Супер Контик — шоколадтой самарын амт"
               width={520}
               height={520}
