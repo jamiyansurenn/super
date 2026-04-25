@@ -1,9 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// GitHub Pages: user site = /, project site = /repo-name/
-// https://<user>.github.io/super/ → base must be "/super/"
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/super/' : '/',
-  plugins: [react()],
-}))
+// Vercel / зурвас: "/" | GitHub Pages: env GITHUB_PAGES=true → "/super/"
+export default defineConfig(({ command }) => {
+  const prod = command === 'build'
+  const base =
+    prod && process.env.GITHUB_PAGES === 'true' ? '/super/' : prod ? '/' : '/'
+
+  return {
+    base,
+    plugins: [react()],
+  }
+})
